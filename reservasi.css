@@ -1,0 +1,212 @@
+/* reservasi.css */
+
+.reservasi-container {
+  max-width: 1000px;
+  margin: 48px auto;
+  background: linear-gradient(120deg, #e0f2fe 60%, #f7f9fc 100%);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(79,140,255,0.13);
+  padding: 48px 32px;
+}
+
+.reservasi-header h2 {
+  color: #2563eb;
+  font-family: 'Pacifico', cursive;
+  font-size: 2.3rem;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.reservasi-header p {
+  color: #4f8cff;
+  font-size: 1.1rem;
+  margin-bottom: 24px;
+}
+
+.filter-group {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  background: #e0f2fe;
+  color: #2563eb;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1.05rem;
+  box-shadow: 0 2px 8px rgba(79,140,255,0.09);
+  transition: background 0.2s, color 0.2s;
+}
+
+.filter-btn.active {
+  background: #6ee7b7;
+  color: #2563eb;
+}
+
+.filter-btn:hover {
+  background: #4f8cff;
+  color: #fff;
+}
+
+.acara-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+.acara-card {
+  background: linear-gradient(120deg, #fff 80%, #e0f2fe 100%);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(79,140,255,0.13);
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.acara-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 32px rgba(79,140,255,0.18);
+}
+
+.acara-type {
+  background: #6ee7b7;
+  color: #2563eb;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 5px 16px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  display: inline-block;
+  box-shadow: 0 2px 8px rgba(79,140,255,0.07);
+}
+
+.acara-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2563eb;
+  margin-bottom: 10px;
+}
+
+.acara-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.acara-detail span {
+  font-size: 1rem;
+  color: #4f8cff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.acara-desc {
+  font-size: 1rem;
+  color: #222;
+  margin-bottom: 18px;
+}
+
+.reservasi-btn {
+  background: linear-gradient(90deg, #4f8cff 60%, #6ee7b7 100%);
+  color: #fff;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  align-self: flex-end;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(79,140,255,0.12);
+  transition: background 0.2s, color 0.2s;
+}
+
+.reservasi-btn:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+.reservasi-btn.detail-btn {
+  background: #6ee7b7;
+  color: #2563eb;
+}
+
+.reservasi-btn.detail-btn:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Badge Populer */
+.acara-card.populer::after {
+  content: "Populer";
+  position: absolute;
+  top: 18px;
+  right: -30px;
+  background: #ffe066;
+  color: #2563eb;
+  font-weight: bold;
+  padding: 6px 24px;
+  border-radius: 18px;
+  transform: rotate(20deg);
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(255,224,102,0.13);
+}
+
+.detail-popup {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(79,140,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+.detail-content {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(79,140,255,0.15);
+  padding: 32px 28px;
+  min-width: 320px;
+  max-width: 400px;
+  position: relative;
+  text-align: center;
+}
+.detail-foto {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 12px rgba(79,140,255,0.09);
+}
+.close-detail {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 1.5rem;
+  color: #2563eb;
+  cursor: pointer;
+}
+.detail-info p {
+  text-align: left;
+  margin: 6px 0;
+  color: #2563eb;
+}
+
+@media (max-width: 900px) {
+  .reservasi-container {
+    padding: 18px 6px;
+  }
+  .acara-list {
+    grid-template-columns: 1fr;
+  }
+}

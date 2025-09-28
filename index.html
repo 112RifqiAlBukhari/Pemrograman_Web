@@ -18,14 +18,19 @@
       <div class="header_kiri">
         <h1>EventEase</h1>
         <nav>
-          <a href="#">Beranda</a>
-          <a href="#">Reservasi Acara</a>
+          <a href="index.html">Beranda</a>
+          <a href="reservasi.html">Reservasi Acara</a>
           <a href="#">Layanan</a>
         </nav>
       </div>
       <div class="header_kanan">
-      <button class="login-btn">Login</button>
+       <button class="login-btn" onclick="showLoginNotif()">Login</button>
+      <button class="profile-btn" onclick="showProfile()">Profil</button>
       </div>
+      <div id="loginNotif" class="login-notif" style="display:none;">
+    <span class="close-notif" onclick="closeLoginNotif()">&times;</span>
+    <p>Anda belum login. Silakan login untuk mengakses profil!</p>
+  </div>
     </nav>
   </header>
 
@@ -81,7 +86,27 @@
       <p>dapatkan hanya dengan beberapa klik. Daftar sekarang dan jadilah bagian dari komunitas EventEase yang selalu </p>
       <p>terdepan dalam menghidupkan pengalaman acara yang lebih mudah, cepat, dan menyenangkan!
       </p>
-        <button class="daftar-btn">Daftar Sekarang</button>
+        <button class="daftar-btn" onclick="showDaftarForm()">Daftar Sekarang</button>
+        <div id="daftarFormPopup" class="daftar-form-popup" style="display:none;">
+        <div class="daftar-form-content">
+        <span class="close-daftar" onclick="closeDaftarForm()">&times;</span>
+        <h3>Form Pendaftaran EventEase</h3>
+        <form id="formPendaftaran">
+          <label for="nama">Nama:</label>
+          <input type="text" id="nama" name="nama" required>
+          <label for="jurusan">Jurusan:</label>
+          <input type="text" id="jurusan" name="jurusan" required>
+          <label for="nohp">No HP:</label>
+          <input type="text" id="nohp" name="nohp" required>
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required>
+          <button class="daftar-btn" onclick="window.location.href='daftar.html'">Daftar Sekarang</button>
+        </form>
+        <div id="daftarSuccess" style="display:none; color:#2563eb; margin-top:16px;">
+          Pendaftaran berhasil! Silakan login untuk mulai menggunakan EventEase.
+        </div>
+      </div>
+</div>
     </section>
 
   </main>
@@ -93,5 +118,6 @@
     <p>Ikuti kami: <a href="#">Instagram</a> | <a href="#">Tiktok</a></p>
   </footer>
 
+   <script src="script.js"></script>
 </body>
 </html>
