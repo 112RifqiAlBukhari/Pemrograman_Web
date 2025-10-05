@@ -1,3 +1,10 @@
+<?php
+
+session_start();
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="icon" href="Eventease-logo.png" type="image/x-icon">
+  <link rel="icon" href="foto/Eventease-logo.png" type="image/x-icon">
 </head>
 <body>
 
@@ -17,14 +24,19 @@
     <nav class="navbar">
       <div class="header_kiri">
         <h1>EventEase</h1>
+         <?php if (isset($_SESSION['username'])): ?>
+        <span class="halo-user">Halo, <?php echo htmlspecialchars($_SESSION['username']); ?>!</span>
+        <?php endif; ?>
         <nav>
-          <a href="index.html">Beranda</a>
-          <a href="reservasi.html">Reservasi Acara</a>
+          <a href="dashboard.php">Beranda</a>
+          <a href="reservasi.php">Reservasi Acara</a>
           <a href="#">Layanan</a>
         </nav>
       </div>
       <div class="header_kanan">
-       <button class="login-btn" onclick="showLoginNotif()">Login</button>
+      <a href="login.php">
+       <button type="button"  class="login-btn">Login</button>
+        </a>
       <button class="profile-btn" onclick="showProfile()">Profil</button>
       </div>
       <div id="loginNotif" class="login-notif" style="display:none;">
@@ -49,7 +61,7 @@
       </div>
 
       <div class="tentang-img">
-        <img src="bljr.jpg" alt="Tentang EventEase">
+        <img src="foto/bljr.jpg" alt="Tentang EventEase">
       </div>
     </section>
 
@@ -59,7 +71,7 @@
       <p>Website kami sudah dipercaya oleh ribuan pengguna.</p>
       <p>Jangan lewatkan event menarik untuk menambah wawasan dan koneksi!</p> 
       <div class="pengguna">
-        <img src="orang1.png">
+        <img src="foto/orang1.png">
         <p>10.000++</p>
       </div>
       <div class="pengguna-event">
@@ -72,9 +84,9 @@
     <!-- Sponsor Section -->
     <section class="sponsors">
       <h3>Di Percaya Oleh</h3>
-      <img src="aqua.png" alt="Sponsor 1">
-      <img src="micro1.png" alt="Sponsor 2">
-      <img src="ruangguru1.png" alt="Sponsor 3">
+      <img src="foto/aqua.png" alt="Sponsor 1">
+      <img src="foto/micro1.png" alt="Sponsor 2">
+      <img src="foto/ruangguru1.png" alt="Sponsor 3">
     </section>
 
     <!-- Ajakan Daftar -->
@@ -91,16 +103,14 @@
         <div class="daftar-form-content">
         <span class="close-daftar" onclick="closeDaftarForm()">&times;</span>
         <h3>Form Pendaftaran EventEase</h3>
-        <form id="formPendaftaran">
-          <label for="nama">Nama:</label>
-          <input type="text" id="nama" name="nama" required>
-          <label for="jurusan">Jurusan:</label>
-          <input type="text" id="jurusan" name="jurusan" required>
-          <label for="nohp">No HP:</label>
-          <input type="text" id="nohp" name="nohp" required>
-          <label for="email">Email:</label>
-          <input type="email" id="email" name="email" required>
-          <button class="daftar-btn" onclick="window.location.href='daftar.html'">Daftar Sekarang</button>
+       <form action="daftar.php" method="POST">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit" class="daftar-btn">Daftar Sekarang</button>
         </form>
         <div id="daftarSuccess" style="display:none; color:#2563eb; margin-top:16px;">
           Pendaftaran berhasil! Silakan login untuk mulai menggunakan EventEase.

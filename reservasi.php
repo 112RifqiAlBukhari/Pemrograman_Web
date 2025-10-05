@@ -1,3 +1,15 @@
+<?php
+session_start();
+if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
+  echo "<script>
+    alert('Anda belum login! Silakan login terlebih dahulu.');
+    window.location.href = 'login.php';
+  </script>";
+  exit;
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,7 +21,7 @@
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
- <link rel="icon" href="Eventease-logo.png" type="image/x-icon">
+ <link rel="icon" href="foto/Eventease-logo.png" type="image/x-icon">
 </head>
 <body>
   <!-- Header & Navbar (copy dari index.html) -->
@@ -17,14 +29,17 @@
     <nav class="navbar">
       <div class="header_kiri">
         <h1>EventEase</h1>
+        <?php if (isset($_SESSION['username'])): ?>
+        <span class="halo-user">Halo, <?php echo htmlspecialchars($_SESSION['username']); ?>!</span>
+        <?php endif; ?>
         <nav>
-          <a href="index.html">Beranda</a>
-          <a href="reservasi.html">Reservasi Acara</a>
+          <a href="dashboard.php">Beranda</a>
+          <a href="reservasi.php">Reservasi Acara</a>
           <a href="#">Layanan</a>
         </nav>
       </div>
       <div class="header_kanan">
-        <button class="login-btn">Login</button>
+        <a href="logout.php"><button class="login-btn">Logout</button></a>
         <button class="profile-btn" onclick="toggleProfile()">Profil</button>
       </div>
     </nav>
