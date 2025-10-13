@@ -1,53 +1,118 @@
-
 <?php
-
+// Kosongkan bagian ini atau gunakan untuk logika lain jika perlu
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<title>Glassmorphism Login Page | @coding.pixel</title>
-	<link rel="stylesheet" href="login.css">
-	<link rel="icon" href="foto/Eventease-logo.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <title>Glassmorphism Login Page | @coding.pixel</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="icon" href="foto/Eventease-logo.png" type="image/x-icon">
+    
+    <style>
+        .notification {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #dc3545; /* Merah untuk peringatan */
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            z-index: 10000;
+            right: 30px;
+            top: 30px;
+            font-size: 17px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .notification.show {
+            visibility: visible;
+            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @-webkit-keyframes fadein {
+            from {top: 0; opacity: 0;} 
+            to {top: 30px; opacity: 1;}
+        }
+
+        @keyframes fadein {
+            from {top: 0; opacity: 0;}
+            to {top: 30px; opacity: 1;}
+        }
+
+        @-webkit-keyframes fadeout {
+            from {top: 30px; opacity: 1;} 
+            to {top: 0; opacity: 0;}
+        }
+
+        @keyframes fadeout {
+            from {top: 30px; opacity: 1;}
+            to {top: 0; opacity: 0;}
+        }
+
+    </style>
 </head>
 <body>
-	<section>
-		<div class="leaves">
-			<div class="set">
-				<div><img src="foto/leaf_01.png"></div>
-				<div><img src="foto/leaf_02.png"></div>
-				<div><img src="foto/leaf_03.png"></div>
-				<div><img src="foto/leaf_04.png"></div>
-				<div><img src="foto/leaf_01.png"></div>
-				<div><img src="foto/leaf_02.png"></div>
-				<div><img src="foto/leaf_03.png"></div>
-				<div><img src="foto/leaf_04.png"></div>
-			</div>
-		</div>
-		<img src="foto/bg.jpg" class="bg">
-		<img src="foto/girl.png" class="girl">
-		<img src="foto/trees.png" class="trees">
-		<div class="login">
-    <h2>Sign In</h2>
-    <form action="verifikasi.php" method="post">
-        <div class="inputBox">
-            <input type="text" name="username" placeholder="Username">
+
+    <?php
+    // Cek jika ada pesan di URL
+    if (isset($_GET['pesan']) && $_GET['pesan'] == "belum_login") {
+        // Tampilkan notifikasi HTML
+        echo '<div id="notification" class="notification">Anda harus login terlebih dahulu.</div>';
+    }
+    ?>
+
+    <section>
+        <div class="leaves">
+            <div class="set">
+                <div><img src="foto/leaf_01.png"></div>
+                <div><img src="foto/leaf_02.png"></div>
+                <div><img src="foto/leaf_03.png"></div>
+                <div><img src="foto/leaf_04.png"></div>
+                <div><img src="foto/leaf_01.png"></div>
+                <div><img src="foto/leaf_02.png"></div>
+                <div><img src="foto/leaf_03.png"></div>
+                <div><img src="foto/leaf_04.png"></div>
+            </div>
         </div>
-        <div class="inputBox">
-            <input type="password" name="password" placeholder="Password">
+        <img src="foto/bg.jpg" class="bg">
+        <img src="foto/girl.png" class="girl">
+        <img src="foto/trees.png" class="trees">
+        <div class="login">
+            <h2>Welcome!</h2>
+            <form action="verifikasi.php" method="post">
+                <div class="inputBox">
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+                <div class="inputBox">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <div class="inputBox">
+                    <input type="submit" value="Login" id="btn">
+                </div>
+            </form>
+            <div class="group">
+                <a href="dashboard.php" class="btn-beranda">Kembali ke Beranda</a>
+            </div>
         </div>
-        <div class="inputBox">
-            <input type="submit" value="Login" id="btn">
-            <a href="dashboard.php"></a>
-        </div>
-    </form>
-    <div class="group">
-        <a href="#">Forget Password</a>
-        <a href="#">Signup</a>
-    </div>
-</div>
-		
-	</section>
+    </section>
+
+    <script>
+    
+    var notifElement = document.getElementById("notification");
+
+
+    if (notifElement) {
+    
+      notifElement.className = "notification show";
+
+   
+      setTimeout(function(){ 
+          notifElement.className = notifElement.className.replace("show", ""); 
+      }, 3000);
+    }
+    </script>
 </body>
 </html>
-

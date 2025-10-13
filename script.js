@@ -163,7 +163,7 @@ const acaraData = [
     batas: '29 November 2025',
     desc: 'Membuat aplikasi Android sederhana.',
   },
-  // 30 acara tambahan (copy-paste, ganti judul/tanggal/tempat/jam/batas/desc sesuai kebutuhan)
+
   {
     type: 'seminar',
     title: 'Seminar Startup',
@@ -496,10 +496,15 @@ function showProfile() {
 }
 
 function showDaftarForm() {
-  document.getElementById('daftarFormPopup').style.display = 'flex';
-  document.getElementById('daftarSuccess').style.display = 'none';
-  document.getElementById('formPendaftaran').reset();
+  const popup = document.getElementById('daftarFormPopup');
+  const success = document.getElementById('daftarSuccess');
+  const form = document.getElementById('formPendaftaran');
+
+  if (popup) popup.style.display = 'flex';
+  if (success) success.style.display = 'none';
+  if (form) form.reset();
 }
+
 function closeDaftarForm() {
   document.getElementById('daftarFormPopup').style.display = 'none';
 }
@@ -517,6 +522,27 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
+function daftarWorkshop(namaWorkshop) {
+  if (!confirm(`Apakah kamu yakin ingin mendaftar ke workshop "${namaWorkshop}"?`)) return;
+
+  // Kirim data ke PHP
+  fetch("daftar_workshop.php", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: "nama_workshop=" + encodeURIComponent(namaWorkshop)
+  })
+  .then(response => response.text())
+  .then(data => {
+    // PHP mengembalikan alert() di dalam <script>, jadi cukup tampilkan langsung
+    document.write(data);
+  })
+  .catch(error => {
+    alert("Terjadi kesalahan koneksi ke server: " + error);
+  });
+}
+
 function renderAcara(filter) {
   const acaraList = document.getElementById('acaraList');
   acaraList.innerHTML = '';
@@ -533,13 +559,20 @@ function renderAcara(filter) {
           <div class="acara-desc">${acara.desc}</div>
           <div style="display:flex; gap:10px;">
           <div style="display:flex; gap:10px;">
-          <button class="reservasi-btn" onclick="showDaftarForm()">Daftar</button>
+          <button class="reservasi-btn" onclick="daftarWorkshop('${acara.title}')">Daftar</button>
           <button class="reservasi-btn detail-btn" onclick="showDetail(${idx})">Detail</button>
           </div>
         </div>
+        
       `;
     });
 }
+
+
+
+
+
+
 
 // Fungsi popup detail
 window.showDetail = function(idx) {
@@ -556,4 +589,22 @@ window.showDetail = function(idx) {
 
 window.closeDetail = function() {
   document.getElementById('detailPopup').style.display = 'none';
+}
+function showLogoutPopup() {
+  document.getElementById('logoutPopup').style.display = 'flex';
+}
+
+function closeLogoutPopup() {
+  document.getElementById('logoutPopup').style.display = 'none';
+}
+
+
+function logoutSaja() {
+  window.location.href = 'logout.php';
+}
+
+
+function hapusAkun() {
+  document.getElementById('logoutPopup').style.display = 'none';
+  window.location.href = 'hapus_akun.php';
 }

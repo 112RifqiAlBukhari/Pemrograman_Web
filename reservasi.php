@@ -40,7 +40,8 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
       </div>
       <div class="header_kanan">
         <a href="logout.php"><button class="login-btn">Logout</button></a>
-        <button class="profile-btn" onclick="toggleProfile()">Profil</button>
+        <button type="button" class="profile-btn" 
+        onclick="window.location.href='profil.php'">Profil</button>
       </div>
     </nav>
   </header>
@@ -83,5 +84,6 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
     </div>
   </div>
   <script src="script.js"></script>
+  
 </body>
 </html>

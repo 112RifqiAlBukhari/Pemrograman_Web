@@ -37,7 +37,9 @@ session_start();
       <a href="login.php">
        <button type="button"  class="login-btn">Login</button>
         </a>
-      <button class="profile-btn" onclick="showProfile()">Profil</button>
+      <button type="button" class="profile-btn" 
+      onclick="window.location.href='profil.php'">Profil</button>
+
       </div>
       <div id="loginNotif" class="login-notif" style="display:none;">
     <span class="close-notif" onclick="closeLoginNotif()">&times;</span>
@@ -98,24 +100,35 @@ session_start();
       <p>dapatkan hanya dengan beberapa klik. Daftar sekarang dan jadilah bagian dari komunitas EventEase yang selalu </p>
       <p>terdepan dalam menghidupkan pengalaman acara yang lebih mudah, cepat, dan menyenangkan!
       </p>
-        <button class="daftar-btn" onclick="showDaftarForm()">Daftar Sekarang</button>
-        <div id="daftarFormPopup" class="daftar-form-popup" style="display:none;">
-        <div class="daftar-form-content">
-        <span class="close-daftar" onclick="closeDaftarForm()">&times;</span>
-        <h3>Form Pendaftaran EventEase</h3>
-       <form action="daftar.php" method="POST">
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required>
+       <button class="daftar-btn" onclick="showDaftarForm()">Daftar Sekarang</button>
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
+      <div id="daftarFormPopup" class="daftar-form-popup" style="display:none;">
+      <div class="daftar-form-content">
+      <span class="close-daftar" onclick="closeDaftarForm()">&times;</span>
+      <h3>Form Pendaftaran EventEase</h3>
 
-        <button type="submit" class="daftar-btn">Daftar Sekarang</button>
-        </form>
-        <div id="daftarSuccess" style="display:none; color:#2563eb; margin-top:16px;">
-          Pendaftaran berhasil! Silakan login untuk mulai menggunakan EventEase.
-        </div>
-      </div>
+      <form action="daftar.php" method="POST">
+      <label for="nama">Nama Lengkap:</label>
+      <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="Masukkan email aktif" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+
+      <button type="submit" class="daftar-btn">Daftar Sekarang</button>
+    </form>
+
+    <div id="daftarSuccess" style="display:none; color:#2563eb; margin-top:16px;">
+      Pendaftaran berhasil! Silakan login untuk mulai menggunakan EventEase.
+    </div>
+  </div>
+</div>
+
 </div>
     </section>
 

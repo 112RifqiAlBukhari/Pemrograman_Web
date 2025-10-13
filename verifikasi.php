@@ -16,6 +16,9 @@ if ($username === $admin_user && $password === $admin_pass) {
     exit;
 }
 
+
+// ...existing code...
+
 // Kalau bukan admin, cek dari file daftar user
 $users = file("users.txt", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 $found = false;
@@ -28,13 +31,30 @@ foreach ($users as $user) {
     }
 }
 
+// Jika ditemukan di file users.txt
 if ($found) {
     $_SESSION['username'] = $username;
     $_SESSION['loggedin'] = true;
     header("Location: reservasi.php");
     exit;
-} else {
-    header("Location: login.php?error=1");
-    exit;
 }
+
+// --- Tambahkan pengecekan ke database di bawah ini ---
+include 'koneksi.php';
+$sql = "SELECT * FROM users WHERE username='$username'";
+$result = mysqli_query($conn, $sql);
+
+if ($result && mysqli_num_rows($result) > 0) {
+    $row = mysqli_fetch_assoc($result);
+    if (password_verify($password, $row['password'])) {
+        $_SESSION['username'] = $username;
+        $_SESSION['loggedin'] = true;
+        header("Location: reservasi.php");
+        exit;
+    }
+}
+
+// Jika tidak ditemukan di file maupun database
+header("Location: login.php?error=1");
+exit;
 ?>

@@ -137,6 +137,29 @@ section .girl {
   text-decoration: underline;
 }
 
+/* Tombol baru yang sesuai dengan tema login */
+.btn-beranda {
+    display: block;
+    width: 100%; /* Mengisi lebar kontainer */
+    padding: 15px 20px;
+    margin-top: 20px; /* Memberi jarak dari elemen di atasnya */
+    box-sizing: border-box; /* Penting agar padding tidak menambah lebar */
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.25em; /* Menyamakan ukuran font dengan tombol login */
+    font-weight: 500;
+    color: #fff; /* Teks putih */
+    background: #8f2c24; /* Warna merah marun sesuai tema */
+    border: none;
+    border-radius: 5px; /* Radius sudut yang sama */
+    cursor: pointer;
+    transition: background 0.5s; /* Efek transisi yang sama */
+}
+
+/* Efek hover yang sama seperti tombol login */
+.btn-beranda:hover {
+    background: #d64c42; /* Warna merah yang lebih cerah saat disentuh */
+}
 .leaves {
   position: absolute;
   width: 100%;
